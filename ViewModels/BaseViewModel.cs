@@ -1,6 +1,4 @@
-﻿
-
-namespace ITC2Wedstrijd.ViewModels
+﻿namespace ITC2Wedstrijd.ViewModels
 {
     public partial class BaseViewModel : ObservableObject
     {
@@ -13,35 +11,58 @@ namespace ITC2Wedstrijd.ViewModels
 
         public bool IsNotBusy => !isBusy;
 
-        [RelayCommand]
-        public static async Task GoBackAsync()
+        // Safe navigation with try/catch
+        private async Task SafeNavigateAsync(string pageName)
         {
-            await Shell.Current.GoToAsync("..");
+            try
+            {
+                await Shell.Current.GoToAsync(pageName);
+            }
+            catch (Exception ex)
+            {
+                // Log to console
+                Console.WriteLine($"Navigation to {pageName} failed: {ex}");
+
+                // Optional: show an alert in the app
+                if (Application.Current?.MainPage != null)
+                    await Application.Current.MainPage.DisplayAlert("Navigation Error", ex.Message, "OK");
+            }
         }
+
         [RelayCommand]
-        public static async Task GoToClubsAsync()
+        public async Task GoBackAsync()
         {
-            await Shell.Current.GoToAsync(nameof(ClubPage));
+            await SafeNavigateAsync("..");
         }
+
         [RelayCommand]
-        public static async Task GoToCategoriënAsync()
+        public async Task GoToClubsAsync()
         {
-            await Shell.Current.GoToAsync(nameof(CategoriePage));
+            await SafeNavigateAsync(nameof(ClubPage));
         }
+
         [RelayCommand]
-        public static async Task GoToSportenAsync()
+        public async Task GoToCategoriënAsync()
         {
-            await Shell.Current.GoToAsync(nameof(SportPage));
+            await SafeNavigateAsync(nameof(CategoriePage));
         }
+
         [RelayCommand]
-        public static async Task GoToSpelersAsync()
+        public async Task GoToSportenAsync()
         {
-            await Shell.Current.GoToAsync(nameof(SpelerPage));
+            await SafeNavigateAsync(nameof(SportPage));
         }
+
         [RelayCommand]
-        public static async Task GoToPloegenAsync()
+        public async Task GoToSpelersAsync()
         {
-            await Shell.Current.GoToAsync(nameof(PloegPage));
+            await SafeNavigateAsync(nameof(SpelerPage));
+        }
+
+        [RelayCommand]
+        public async Task GoToPloegenAsync()
+        {
+            await SafeNavigateAsync(nameof(PloegPage));
         }
     }
 }
