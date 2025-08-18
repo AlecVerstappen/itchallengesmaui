@@ -7,26 +7,56 @@
              x:DataType="viewmodels:WedstrijdViewModel"
              Title="{Binding Title}">
 
-    <VerticalStackLayout Spacing="10" Padding="15">
-        <Label 
-            Text="Wedstrijden"
-            Style="{StaticResource Headline}"
-            SemanticProperties.HeadingLevel="Level1" />
+    <Grid RowDefinitions="*" ColumnDefinitions="*, *">
 
-        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+        <CollectionView Grid.Column="0" 
+                        ItemsSource="{Binding Wedstrijden}"
+                        SelectedItem="{Binding SelectedWedstrijd}"
+                        SelectionMode="Single"
+                        EmptyView="Geen wedstrijden gevonden">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Wedstrijd">
+                    <Frame Padding="10" Margin="5" BorderColor="{StaticResource Gray200}">
+                        <Label Text="{Binding WedstrijdInfo}" FontSize="14"/>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-        <Grid>
-            <CollectionView ItemsSource="{Binding Wedstrijden}" SelectionMode="None">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Wedstrijd">
-                        <Frame Padding="10" Margin="0,5" BorderColor="{StaticResource Gray200}">
-                            <Label Text="{Binding WedstrijdInfo}" FontSize="16"/>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-            <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand" />
-        </Grid>
-    </VerticalStackLayout>
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Fill" VerticalOptions="Center" Color="{StaticResource Primary}" Grid.ColumnSpan="2" />
 
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="10" Padding="15">
+                <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+
+                <Label Text="Selecteer de datum van de wedstrijd"/>
+                <DatePicker Date="{Binding SelectedWedstrijd.Datum}" Format="dd-MM-yyyy"/>
+
+                <Label Text="Selecteer ploeg 1"/>
+                <Picker ItemsSource="{Binding Ploegen}"
+                        SelectedItem="{Binding SelectedWedstrijd.Ploeg1}"
+                        ItemDisplayBinding="{Binding Naam}"
+                        Title="Kies een ploeg"/>
+
+                <Label Text="Selecteer ploeg 2"/>
+                <Picker ItemsSource="{Binding Ploegen}"
+                        SelectedItem="{Binding SelectedWedstrijd.Ploeg2}"
+                        ItemDisplayBinding="{Binding Naam}"
+                        Title="Kies een ploeg"/>
+
+                <Label Text="Geef de uitslag van ploeg 1"/>
+                <Entry Placeholder="Uitslag ploeg 1" Text="{Binding SelectedWedstrijd.UitslagPloeg1}" Keyboard="Numeric"/>
+
+                <Label Text="Geef de uitslag van ploeg 2"/>
+                <Entry Placeholder="Uitslag ploeg 2" Text="{Binding SelectedWedstrijd.UitslagPloeg2}" Keyboard="Numeric"/>
+
+                <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+                    <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}"/>
+                    <Button Text="Wijzigen" Command="{Binding WijzigenCommand}"/>
+                    <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
+                    <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>
