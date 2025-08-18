@@ -20,6 +20,8 @@
                     ContentTemplate="{DataTemplate views:SpelerPage}" />
     <ShellContent Title="Ploegen"
                     ContentTemplate="{DataTemplate views:PloegPage}" />
+    <ShellContent Title="Ploegen per Club"
+                    ContentTemplate="{DataTemplate views:ClubsPloegenPage}" />
     <ShellContent Title="Wedstrijden"
                     ContentTemplate="{DataTemplate views:WedstrijdPage}" />
 

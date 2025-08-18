@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             x:Class="ITC2Wedstrijd.Views.ClubsPloegenPage"
+             x:DataType="viewmodels:ClubsPloegenViewModel"
+             Title="{Binding Title}">
+    <VerticalStackLayout Spacing="10" Padding="15">
+        <Label 
+            Text="Overzicht Ploegen per club"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <CollectionView ItemsSource="{Binding PloegenGroupedByClub}"
+                        IsGrouped="True">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="models:ClubPloegenGroup">
+                    <Label Text="{Binding ClubName}"
+                           BackgroundColor="{StaticResource Gray200}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           Padding="10"/>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Ploeg">
+                    <VerticalStackLayout Padding="15,10">
+                        <Label Text="{Binding Naam}" FontSize="16" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
