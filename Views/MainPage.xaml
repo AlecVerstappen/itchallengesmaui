@@ -16,7 +16,7 @@
                 SemanticProperties.HeadingLevel="Level1" />
 
             <Grid RowDefinitions="*,*" ColumnDefinitions="*,*,*" >
-                <Button Text="Wedstrijden" Grid.Row="0" Grid.Column="0" Margin="50"/>
+                <Button Text="Wedstrijden" Grid.Row="0" Grid.Column="0" Margin="50" Command="{Binding GoToWedstrijdenCommand}"/>
                 <Button Text="Spelers" Grid.Row="0" Grid.Column="1"  Command="{Binding GoToSpelersCommand}" Margin="50"/>
                 <Button Text="Ploegen" Grid.Row="0" Grid.Column="2"  Command="{Binding GoToPloegenCommand}" Margin="50"/>
                 <Button Text="Clubs" Grid.Row="1" Grid.Column="0"  Command="{Binding GoToClubsCommand}" Margin="50"/>
