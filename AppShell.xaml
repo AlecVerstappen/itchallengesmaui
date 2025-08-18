@@ -8,14 +8,9 @@
     Title="ITC2Wedstrijd">
 
     <TabBar>
-
         <Tab Title="Home">
-            <ShellContent
-                Title="Home"
-                ContentTemplate="{DataTemplate views:MainPage}"
-                Route="MainPage" />
+            <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" Route="MainPage" />
         </Tab>
-
         <Tab Title="Beheer">
             <ShellContent Title="Categoriën" ContentTemplate="{DataTemplate views:CategoriePage}" Route="CategoriePage" />
             <ShellContent Title="Clubs" ContentTemplate="{DataTemplate views:ClubPage}" Route="ClubPage" />
@@ -24,12 +19,11 @@
             <ShellContent Title="Ploegen" ContentTemplate="{DataTemplate views:PloegPage}" Route="PloegPage" />
             <ShellContent Title="Wedstrijden" ContentTemplate="{DataTemplate views:WedstrijdPage}" Route="WedstrijdPage" />
         </Tab>
-
         <Tab Title="Overzichten">
             <ShellContent Title="Ploegen per Club" ContentTemplate="{DataTemplate views:ClubsPloegenPage}" Route="ClubsPloegenPage" />
             <ShellContent Title="Team Statistieken" ContentTemplate="{DataTemplate views:PloegStatsPage}" Route="PloegStatsPage" />
+            <ShellContent Title="Teams API" ContentTemplate="{DataTemplate views:TeamsApiPage}" Route="TeamsApiPage" />
         </Tab>
-
     </TabBar>
 
 </Shell>
