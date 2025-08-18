@@ -64,5 +64,11 @@
         {
             await SafeNavigateAsync(nameof(PloegPage));
         }
+
+        [RelayCommand]
+        public async Task GoToWedstrijdenAsync()
+        {
+            await SafeNavigateAsync(nameof(WedstrijdPage));
+        }
     }
 }
