@@ -14,6 +14,7 @@
             Routing.RegisterRoute(nameof(ClubPage), typeof(ClubPage));
             Routing.RegisterRoute(nameof(WedstrijdPage), typeof(WedstrijdPage));
             Routing.RegisterRoute(nameof(ClubsPloegenPage), typeof(ClubsPloegenPage));
+            Routing.RegisterRoute(nameof(PloegStatsPage), typeof(PloegStatsPage));
 
         }
     }
