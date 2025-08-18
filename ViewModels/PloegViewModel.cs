@@ -1,4 +1,8 @@
-﻿namespace ITC2Wedstrijd.ViewModels
+﻿// ViewModels/PloegViewModel.cs
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ITC2Wedstrijd.ViewModels
 {
     public partial class PloegViewModel : BaseViewModel
     {
@@ -40,11 +44,36 @@
             Title = "Ploegen";
         }
 
+        private bool Validate()
+        {
+            var errors = new StringBuilder();
+            if (string.IsNullOrWhiteSpace(SelectedPloeg?.Naam))
+            {
+                errors.AppendLine("Naam mag niet leeg zijn.");
+            }
+            if (SelectedPloeg?.Categorie is null)
+            {
+                errors.AppendLine("Selecteer een categorie.");
+            }
+            if (SelectedPloeg?.Club is null)
+            {
+                errors.AppendLine("Selecteer een club.");
+            }
+            if (SelectedPloeg?.Sport is null)
+            {
+                errors.AppendLine("Selecteer een sport.");
+            }
+
+            ValidationErrors = errors.ToString().Trim();
+            return !HasValidationErrors;
+        }
+
         [RelayCommand]
         public void Toevoegen()
         {
-            var result = _ploegRepository.ToevoegenPloeg(SelectedPloeg);
+            if (!Validate()) return;
 
+            var result = _ploegRepository.ToevoegenPloeg(SelectedPloeg);
             if (result)
             {
                 RefreshPloegen();
@@ -59,8 +88,14 @@
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _ploegRepository.WijzigenPloeg(SelectedPloeg);
+            if (SelectedPloeg is null || SelectedPloeg.Id == 0)
+            {
+                ValidationErrors = "Selecteer eerst een ploeg om te wijzigen.";
+                return;
+            }
+            if (!Validate()) return;
 
+            var result = _ploegRepository.WijzigenPloeg(SelectedPloeg);
             if (result)
             {
                 RefreshPloegen();
@@ -76,7 +111,6 @@
         public void Verwijderen()
         {
             var result = _ploegRepository.VerwijderenPloeg(SelectedPloeg.Id);
-
             if (result)
             {
                 RefreshPloegen();
@@ -112,11 +146,11 @@
 
         partial void OnSelectedPloegChanged(Ploeg value)
         {
-            if (value == null) return;
-
-            if (value.Id == 0)
+            ValidationErrors = string.Empty;
+            if (value == null || value.Id == 0)
             {
                 ActieLabel = "Nieuwe ploeg toevoegen";
+                SelectedPloeg ??= new Ploeg();
             }
             else
             {

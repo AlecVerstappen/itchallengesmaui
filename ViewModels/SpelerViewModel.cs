@@ -1,4 +1,5 @@
-﻿
+﻿// ViewModels/SpelerViewModel.cs
+using System.Text;
 
 namespace ITC2Wedstrijd.ViewModels
 {
@@ -17,7 +18,7 @@ namespace ITC2Wedstrijd.ViewModels
         public SpelerViewModel(SpelerRepository spelerRepository)
         {
             _spelerRepository = spelerRepository;
-            RefreshCategoriën();
+            RefreshSpelers();
             Geslacht = typeof(Geslacht).GetEnumValues();
             selectedSpeler = new Speler();
             Title = "Spelers";
@@ -28,9 +29,11 @@ namespace ITC2Wedstrijd.ViewModels
 
         partial void OnSelectedSpelerChanged(Speler value)
         {
-            if (value.Id == 0)
+            ValidationErrors = string.Empty;
+            if (value == null || value.Id == 0)
             {
                 ActieLabel = "Nieuwe speler toevoegen";
+                SelectedSpeler ??= new Speler();
             }
             else
             {
@@ -38,20 +41,36 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
-        private void RefreshCategoriën()
+        private void RefreshSpelers()
         {
             Spelers = new ObservableCollection<Speler>(_spelerRepository.SpelerOphalen());
+        }
+
+        private bool Validate()
+        {
+            var errors = new StringBuilder();
+            if (string.IsNullOrWhiteSpace(SelectedSpeler?.Voornaam))
+            {
+                errors.AppendLine("Voornaam mag niet leeg zijn.");
+            }
+            if (string.IsNullOrWhiteSpace(SelectedSpeler?.Naam))
+            {
+                errors.AppendLine("Naam mag niet leeg zijn.");
+            }
+
+            ValidationErrors = errors.ToString().Trim();
+            return !HasValidationErrors;
         }
 
         [RelayCommand]
         public void Toevoegen()
         {
-            var result = _spelerRepository.ToevoegenSpeler(SelectedSpeler);
+            if (!Validate()) return;
 
+            var result = _spelerRepository.ToevoegenSpeler(SelectedSpeler);
             if (result)
             {
-                RefreshCategoriën();
+                RefreshSpelers();
                 SelectedSpeler = new Speler();
             }
             else
@@ -60,15 +79,20 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _spelerRepository.WijzigenSpeler(SelectedSpeler);
+            if (SelectedSpeler is null || SelectedSpeler.Id == 0)
+            {
+                ValidationErrors = "Selecteer eerst een speler om te wijzigen.";
+                return;
+            }
+            if (!Validate()) return;
 
+            var result = _spelerRepository.WijzigenSpeler(SelectedSpeler);
             if (result)
             {
-                RefreshCategoriën();
+                RefreshSpelers();
                 SelectedSpeler = new Speler();
             }
             else
@@ -77,15 +101,13 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Verwijderen()
         {
             var result = _spelerRepository.VerwijderenSpeler(SelectedSpeler.Id);
-
             if (result)
             {
-                RefreshCategoriën();
+                RefreshSpelers();
                 SelectedSpeler = new Speler();
             }
             else
