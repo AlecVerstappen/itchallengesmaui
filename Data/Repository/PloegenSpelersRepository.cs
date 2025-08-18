@@ -25,7 +25,7 @@ namespace ITC2Wedstrijd.Data
                         sp.Ploeg = ploeg;
                         return sp;
                     },
-                    splitOn: "id,id"
+                    splitOn: "id,id,id" // Corrected splitOn parameter
                 ).ToList();
                 return spelerPloeg;
             }
