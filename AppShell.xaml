@@ -4,26 +4,32 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:ITC2Wedstrijd.Views"
-    FlyoutBehavior="Locked"
-    FlyoutWidth="200"
+    FlyoutBehavior="Disabled"
     Title="ITC2Wedstrijd">
 
-    <ShellContent Title="Home" 
-                    ContentTemplate="{DataTemplate views:MainPage}"/>
-    <ShellContent Title="Categoriën"
-                    ContentTemplate="{DataTemplate views:CategoriePage}" />
-    <ShellContent Title="Clubs"
-                    ContentTemplate="{DataTemplate views:ClubPage}" />
-    <ShellContent Title="Sporten"
-                    ContentTemplate="{DataTemplate views:SportPage}" />
-    <ShellContent Title="Spelers"
-                    ContentTemplate="{DataTemplate views:SpelerPage}" />
-    <ShellContent Title="Ploegen"
-                    ContentTemplate="{DataTemplate views:PloegPage}" />
-    <ShellContent Title="Ploegen per Club"
-                    ContentTemplate="{DataTemplate views:ClubsPloegenPage}" />
-    <ShellContent Title="Wedstrijden"
-                    ContentTemplate="{DataTemplate views:WedstrijdPage}" />
-    <ShellContent Title="Team Statistieken"
-                    ContentTemplate="{DataTemplate views:PloegStatsPage}" />
+    <TabBar>
+
+        <Tab Title="Home">
+            <ShellContent
+                Title="Home"
+                ContentTemplate="{DataTemplate views:MainPage}"
+                Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Beheer">
+            <ShellContent Title="Categoriën" ContentTemplate="{DataTemplate views:CategoriePage}" Route="CategoriePage" />
+            <ShellContent Title="Clubs" ContentTemplate="{DataTemplate views:ClubPage}" Route="ClubPage" />
+            <ShellContent Title="Sporten" ContentTemplate="{DataTemplate views:SportPage}" Route="SportPage" />
+            <ShellContent Title="Spelers" ContentTemplate="{DataTemplate views:SpelerPage}" Route="SpelerPage" />
+            <ShellContent Title="Ploegen" ContentTemplate="{DataTemplate views:PloegPage}" Route="PloegPage" />
+            <ShellContent Title="Wedstrijden" ContentTemplate="{DataTemplate views:WedstrijdPage}" Route="WedstrijdPage" />
+        </Tab>
+
+        <Tab Title="Overzichten">
+            <ShellContent Title="Ploegen per Club" ContentTemplate="{DataTemplate views:ClubsPloegenPage}" Route="ClubsPloegenPage" />
+            <ShellContent Title="Team Statistieken" ContentTemplate="{DataTemplate views:PloegStatsPage}" Route="PloegStatsPage" />
+        </Tab>
+
+    </TabBar>
+
 </Shell>
