@@ -6,13 +6,19 @@
              x:Class="ITC2Wedstrijd.Views.ClubsPloegenPage"
              x:DataType="viewmodels:ClubsPloegenViewModel"
              Title="{Binding Title}">
-    <VerticalStackLayout Spacing="10" Padding="15">
-        <Label 
-            Text="Overzicht Ploegen per club"
-            Style="{StaticResource Headline}"
-            SemanticProperties.HeadingLevel="Level1" />
 
-        <CollectionView ItemsSource="{Binding PloegenGroupedByClub}"
+    <Grid RowDefinitions="Auto, *" 
+          ColumnDefinitions="*"
+          Padding="15" 
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Overzicht Ploegen per club"
+               Style="{StaticResource Headline}"
+               SemanticProperties.HeadingLevel="Level1" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding PloegenGroupedByClub}"
                         IsGrouped="True">
             <CollectionView.GroupHeaderTemplate>
                 <DataTemplate x:DataType="models:ClubPloegenGroup">
@@ -48,10 +54,13 @@
                                     </Label>
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
+                            <CollectionView.EmptyView>
+                                <Label Text="- Geen spelers in deze ploeg." Margin="15,0,0,0" TextColor="{StaticResource Gray500}" />
+                            </CollectionView.EmptyView>
                         </CollectionView>
                     </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>
