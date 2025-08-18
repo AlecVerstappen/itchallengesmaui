@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             x:Class="ITC2Wedstrijd.Views.PloegStatsPage"
+             x:DataType="viewmodels:PloegStatsViewModel"
+             Title="{Binding Title}">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Kies een ploeg om de statistieken te bekijken" FontSize="18"/>
+        <Picker ItemsSource="{Binding Ploegen}"
+                SelectedItem="{Binding SelectedPloeg}"
+                ItemDisplayBinding="{Binding Naam}"
+                Title="Selecteer een ploeg"/>
+
+        <Frame Padding="20" BorderColor="{StaticResource Gray300}" CornerRadius="5" Margin="0,20,0,0">
+            <VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="{Binding DisplayedStats.PloegNaam}" FontSize="32" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="{Binding DisplayedStats.Gewonnen, StringFormat='Gewonnen: {0}'}" />
+                        <Label Text="{Binding DisplayedStats.Gelijk, StringFormat='Gelijk: {0}'}" />
+                        <Label Text="{Binding DisplayedStats.Verloren, StringFormat='Verloren: {0}'}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <BoxView HeightRequest="1" Color="{StaticResource Gray300}" Margin="0,15"/>
+
+                <Grid ColumnDefinitions="Auto, *">
+                    <Label Grid.Column="0" Text="Naam" FontAttributes="Bold" WidthRequest="100"/>
+                    <Label Grid.Column="1" Text="{Binding DisplayedStats.PloegNaam}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>
