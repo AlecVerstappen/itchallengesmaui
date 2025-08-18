@@ -7,7 +7,22 @@
              x:DataType="viewmodels:TeamsApiViewModel"
              Title="{Binding Title}">
     <Grid RowDefinitions="Auto, *">
-        <Button Grid.Row="0" Text="Teams ophalen" Command="{Binding GetTeamsCommand}" Margin="10"/>
+
+        <Border Grid.Row="0" Stroke="{StaticResource Primary}" StrokeThickness="1" Padding="0" Margin="10">
+            <Grid ColumnDefinitions="*, Auto" BackgroundColor="{StaticResource Primary}">
+                <Entry Grid.Column="0" 
+                       Placeholder="Zoek op teamnaam..." 
+                       Text="{Binding SearchTerm}"
+                       TextColor="Black"
+                       PlaceholderColor="{StaticResource Gray500}"
+                       BackgroundColor="White"
+                       Margin="1"/>
+                <Button Grid.Column="1" 
+                        Text="Teams ophalen" 
+                        Command="{Binding GetTeamsCommand}"
+                        CornerRadius="0"/>
+            </Grid>
+        </Border>
 
         <CollectionView Grid.Row="1" ItemsSource="{Binding Teams}" Margin="5">
             <CollectionView.ItemsLayout>
@@ -24,6 +39,9 @@
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="Geen teams gevonden." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
         </CollectionView>
 
         <ActivityIndicator Grid.RowSpan="2" IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}"/>

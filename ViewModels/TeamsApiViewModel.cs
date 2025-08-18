@@ -15,12 +15,16 @@ namespace ITC2Wedstrijd.ViewModels
         [ObservableProperty]
         private ObservableCollection<Team> teams;
 
+        [ObservableProperty]
+        private string searchTerm;
+
         public TeamsApiViewModel(SportsDbService sportsDbService)
         {
             _sportsDbService = sportsDbService;
             Title = "Teams API";
-            // Initialize the collection to prevent null reference exceptions.
             Teams = new ObservableCollection<Team>();
+            // Load all teams when the page is first created.
+            Task.Run(GetTeamsAsync);
         }
 
         [RelayCommand]
@@ -30,7 +34,18 @@ namespace ITC2Wedstrijd.ViewModels
             IsBusy = true;
             try
             {
-                var teamList = await _sportsDbService.GetAllTeamsAsync();
+                TeamList teamList;
+                if (string.IsNullOrWhiteSpace(SearchTerm))
+                {
+                    // If search term is empty, get all teams.
+                    teamList = await _sportsDbService.GetAllTeamsAsync();
+                }
+                else
+                {
+                    // If there is a search term, search for that team.
+                    teamList = await _sportsDbService.SearchTeamsAsync(SearchTerm);
+                }
+
                 if (teamList?.Teams != null)
                 {
                     Teams.Clear();
@@ -39,10 +54,15 @@ namespace ITC2Wedstrijd.ViewModels
                         Teams.Add(team);
                     }
                 }
+                else
+                {
+                    // Clear the list if no teams are found.
+                    Teams.Clear();
+                }
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Failed to retrieve teams: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlert("Error", $"Could not retrieve teams: {ex.Message}", "OK");
             }
             finally
             {

@@ -8,6 +8,7 @@ namespace ITC2Wedstrijd.Services
     public class SportsDbService
     {
         private readonly HttpClient _httpClient;
+        private const string ApiKey = "3"; // Jouw API key
 
         public SportsDbService()
         {
@@ -16,15 +17,28 @@ namespace ITC2Wedstrijd.Services
 
         public async Task<TeamList> GetAllTeamsAsync()
         {
-            var url = "https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?s=Soccer&c=Belgium";
+            var url = $"https://www.thesportsdb.com/api/v1/json/{ApiKey}/search_all_teams.php?s=Soccer&c=Belgium";
             try
             {
-                // Sends a GET request and deserializes the JSON response.
                 return await _httpClient.GetFromJsonAsync<TeamList>(url);
             }
             catch (HttpRequestException e)
             {
-                // Log the error for debugging purposes.
+                System.Diagnostics.Debug.WriteLine($"API Request Error: {e.Message}");
+                return null;
+            }
+        }
+
+        // --- NIEUWE METHODE TOEGEVOEGD ---
+        public async Task<TeamList> SearchTeamsAsync(string teamName)
+        {
+            var url = $"https://www.thesportsdb.com/api/v1/json/{ApiKey}/searchteams.php?t={teamName}";
+            try
+            {
+                return await _httpClient.GetFromJsonAsync<TeamList>(url);
+            }
+            catch (HttpRequestException e)
+            {
                 System.Diagnostics.Debug.WriteLine($"API Request Error: {e.Message}");
                 return null;
             }
