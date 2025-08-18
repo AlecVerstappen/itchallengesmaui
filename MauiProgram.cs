@@ -27,6 +27,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<SpelerPloegRepository>();
             builder.Services.AddSingleton<WedstrijdRepository>();
             builder.Services.AddTransient<ClubsPloegenPage>();
+            builder.Services.AddSingleton<PloegenSpelersRepository>();
 
             builder.Services.AddTransient<CategoriePage>();
             builder.Services.AddTransient<ClubPage>();
