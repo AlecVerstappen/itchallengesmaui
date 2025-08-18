@@ -1,4 +1,11 @@
-﻿namespace ITC2Wedstrijd.ViewModels
+﻿// ViewModels/BaseViewModel.cs
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
+using System.Threading.Tasks;
+using Microsoft.Maui.Controls;
+
+namespace ITC2Wedstrijd.ViewModels
 {
     public partial class BaseViewModel : ObservableObject
     {
@@ -11,7 +18,14 @@
 
         public bool IsNotBusy => !isBusy;
 
-        // Safe navigation with try/catch
+        // --- Validation Properties Added ---
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasValidationErrors))]
+        string validationErrors;
+
+        public bool HasValidationErrors => !string.IsNullOrEmpty(ValidationErrors);
+        // --- End of Validation Properties ---
+
         private async Task SafeNavigateAsync(string pageName)
         {
             try
@@ -20,10 +34,8 @@
             }
             catch (Exception ex)
             {
-                // Log to console
                 Console.WriteLine($"Navigation to {pageName} failed: {ex}");
 
-                // Optional: show an alert in the app
                 if (Application.Current?.MainPage != null)
                     await Application.Current.MainPage.DisplayAlert("Navigation Error", ex.Message, "OK");
             }

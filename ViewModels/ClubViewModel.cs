@@ -1,4 +1,6 @@
-﻿
+﻿// ViewModels/ClubViewModel.cs
+using System.Text;
+
 namespace ITC2Wedstrijd.ViewModels
 {
     public partial class ClubViewModel : BaseViewModel
@@ -23,9 +25,11 @@ namespace ITC2Wedstrijd.ViewModels
 
         partial void OnSelectedClubChanged(Club value)
         {
-            if (value.Id == 0)
+            ValidationErrors = string.Empty;
+            if (value == null || value.Id == 0)
             {
                 ActieLabel = "Nieuwe club toevoegen";
+                SelectedClub ??= new Club();
             }
             else
             {
@@ -33,17 +37,29 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         private void RefreshClubs()
         {
             Clubs = new ObservableCollection<Club>(_clubRepository.ClubOphalen());
         }
 
+        private bool Validate()
+        {
+            var errors = new StringBuilder();
+            if (string.IsNullOrWhiteSpace(SelectedClub?.Naam))
+            {
+                errors.AppendLine("Naam mag niet leeg zijn.");
+            }
+
+            ValidationErrors = errors.ToString().Trim();
+            return !HasValidationErrors;
+        }
+
         [RelayCommand]
         public void Toevoegen()
         {
-            var result = _clubRepository.ToevoegenClub(SelectedClub);
+            if (!Validate()) return;
 
+            var result = _clubRepository.ToevoegenClub(SelectedClub);
             if (result)
             {
                 RefreshClubs();
@@ -55,12 +71,17 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Wijzigen()
         {
-            var result = _clubRepository.WijzigenClub(selectedClub);
+            if (SelectedClub is null || SelectedClub.Id == 0)
+            {
+                ValidationErrors = "Selecteer eerst een club om te wijzigen.";
+                return;
+            }
+            if (!Validate()) return;
 
+            var result = _clubRepository.WijzigenClub(selectedClub);
             if (result)
             {
                 RefreshClubs();
@@ -72,12 +93,10 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
         [RelayCommand]
         public void Verwijderen()
         {
             var result = _clubRepository.VerwijderenClub(SelectedClub.Id);
-
             if (result)
             {
                 RefreshClubs();

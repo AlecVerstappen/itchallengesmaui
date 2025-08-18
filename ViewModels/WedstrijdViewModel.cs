@@ -6,6 +6,7 @@ using ITC2Wedstrijd.Models;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace ITC2Wedstrijd.ViewModels
@@ -40,17 +41,38 @@ namespace ITC2Wedstrijd.ViewModels
 
         partial void OnSelectedWedstrijdChanged(Wedstrijd value)
         {
+            ValidationErrors = string.Empty;
             if (value != null && value.Id != 0)
             {
                 ActieLabel = "Wedstrijd wijzigen";
-                // Ensure the picker objects are correctly set from the main Ploegen list
                 SelectedWedstrijd.Ploeg1 = Ploegen.FirstOrDefault(p => p.Id == value.Ploeg1?.Id);
                 SelectedWedstrijd.Ploeg2 = Ploegen.FirstOrDefault(p => p.Id == value.Ploeg2?.Id);
             }
             else
             {
                 ActieLabel = "Nieuwe Wedstrijd toevoegen";
+                SelectedWedstrijd ??= new Wedstrijd { Datum = DateTime.Now };
             }
+        }
+
+        private bool Validate()
+        {
+            var errors = new StringBuilder();
+            if (SelectedWedstrijd?.Ploeg1 is null)
+            {
+                errors.AppendLine("Ploeg 1 mag niet leeg zijn.");
+            }
+            if (SelectedWedstrijd?.Ploeg2 is null)
+            {
+                errors.AppendLine("Ploeg 2 mag niet leeg zijn.");
+            }
+            if (SelectedWedstrijd?.Ploeg1 is not null && SelectedWedstrijd.Ploeg1.Id == SelectedWedstrijd.Ploeg2?.Id)
+            {
+                errors.AppendLine("Ploeg 1 moet verschillend zijn van ploeg 2.");
+            }
+
+            ValidationErrors = errors.ToString().Trim();
+            return !HasValidationErrors;
         }
 
         [RelayCommand]
@@ -71,6 +93,8 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Toevoegen()
         {
+            if (!Validate()) return;
+
             if (_wedstrijdRepository.ToevoegenWedstrijd(SelectedWedstrijd))
             {
                 GetWedstrijden();
@@ -85,6 +109,13 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Wijzigen()
         {
+            if (SelectedWedstrijd is null || SelectedWedstrijd.Id == 0)
+            {
+                ValidationErrors = "Selecteer eerst een wedstrijd om te wijzigen.";
+                return;
+            }
+            if (!Validate()) return;
+
             if (_wedstrijdRepository.WijzigenWedstrijd(SelectedWedstrijd))
             {
                 GetWedstrijden();
@@ -99,6 +130,12 @@ namespace ITC2Wedstrijd.ViewModels
         [RelayCommand]
         public void Verwijderen()
         {
+            if (SelectedWedstrijd is null || SelectedWedstrijd.Id == 0)
+            {
+                ValidationErrors = "Selecteer eerst een wedstrijd om te verwijderen.";
+                return;
+            }
+
             if (_wedstrijdRepository.VerwijderenWedstrijd(SelectedWedstrijd.Id))
             {
                 GetWedstrijden();
